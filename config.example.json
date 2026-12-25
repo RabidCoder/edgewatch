@@ -1,0 +1,13 @@
+{
+    "interfaces": ["interface1", "interface2"],
+    "services": [
+        "service1",
+        "service2",
+        "service3",
+        "service4",
+        "service5"
+    ],
+    "targets": ["first", "second"],
+    "check_interval": 100,
+    "snapshot_interval": 100500
+}
