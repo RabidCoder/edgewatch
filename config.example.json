@@ -9,5 +9,10 @@
     ],
     "targets": ["first", "second"],
     "check_interval": 100,
-    "snapshot_interval": 100500
+    "snapshot_interval": 100500,
+    "logging": {
+        "file_path": "file_path",
+        "max_bytes": 100500,
+        "backup_count": 1
+    }
 }
