@@ -18,6 +18,7 @@ class TestValidateConfig(unittest.TestCase):
             "targets": ["first", "second"],
             "check_interval": 100,
             "snapshot_interval": 100500,
+            "logging": {"file_path": "file.log", "max_bytes": 100500, "backup_count": 1},
         }
 
     def test_valid_config(self):
