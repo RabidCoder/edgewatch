@@ -2,6 +2,7 @@ import argparse
 import json
 import logging
 import logging.handlers
+from pathlib import Path
 import sys
 
 
@@ -84,6 +85,9 @@ def setup_logging(logging_config):
     logger = logging.getLogger("edgewatch")
     logger.setLevel(logging.INFO)
 
+    directory_path = Path(logging_config["file_path"]).parent
+    directory_path.mkdir(parents=True, exist_ok=True)
+
     ch = logging.handlers.RotatingFileHandler(
         logging_config["file_path"],
         maxBytes=logging_config["max_bytes"],
@@ -124,10 +128,16 @@ def main():
         error_message = error
 
     else:
-        logger = setup_logging(config["logging"])
-        logger.info("EdgeWatch started")
+        try:
+            logger = setup_logging(config["logging"])
 
-        return 0
+        except OSError as error:
+            error_message = f"Error: Unable to initialize logging: {error}"
+
+        else:
+            logger.info("EdgeWatch started")
+
+            return 0
 
     print(error_message, file=sys.stderr)
     return 1
